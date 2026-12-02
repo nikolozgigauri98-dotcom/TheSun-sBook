@@ -1,2 +1,0 @@
-# Cloudflare Pages: serve the app at /pricing so the page has its own address
-/pricing  /index.html  200
