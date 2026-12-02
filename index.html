@@ -10685,6 +10685,7 @@ function SB_buildDeskBar(){
   var sv0=SB_dockSVGs(),sv={};for(var _k in sv0){if(sv0.hasOwnProperty(_k))sv[_k]=sv0[_k].replace(/sbg([A-Za-z]+)/g,'sbg$1Rail');}
   var gear='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg>';
   var acct='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg>';
+  var price='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M2 9h16"/><circle cx="17" cy="16" r="5.6" fill="#0d0d1a"/><path stroke-width="1.3" d="M15.4 12.7v6M15.4 14.2h1.3a1.5 1.5 0 0 1 0 3h-1.3M14.2 18.9h5"/></svg>';
   var terms='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6M9.5 8h1.5"/></svg>';
   var avatar='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg>';
   /* title= so the label is still readable once the rail is collapsed */
@@ -10701,7 +10702,7 @@ function SB_buildDeskBar(){
     +'<div class="sbDbSpace"></div>'
     +b('sbDbAv','Avatars',avatar)
     +b('sbDbAcct','Account',acct)
-    +b('sbDbPrice','Prices',terms)
+    +b('sbDbPrice','Prices',price)
     +b('sbDbTerms','Terms',terms);
   document.body.appendChild(bar);
   /* the rail opens collapsed — the chart is what people came for */
@@ -11233,7 +11234,7 @@ function SB_premiumGate(what,part){
   var lg=SB_legalLang(),t=SB_PTXT[lg],P=SB_PRICING;
   var L={
     'divisional-sky':['The divisional skies are part of premium','Walk through the D-9, D-10 and the other divisional charts in three dimensions. The D-1 sky, and every reading, stay free.'],
-    'planet-eval':['The complete planetary evaluation is part of premium','Prominence across six charts - how loud each body is in the life, not merely how well dignified. The single-planet evaluation stays free on every planet page.'],
+    'planet-eval':['The complete planetary evaluation is part of premium',''],
     'house-eval':['The complete evaluation is part of premium','Every house weighed again in the Saptamsha, the Navamsa, the Dashamsha, the Dwadashamsha and the Shodashamsha, then ranked from the strongest ground to the hardest. The single-house evaluation stays free on every house page.'],
     'avatars':['Ten saved charts come with premium','Keep up to ten charts and carry them across your devices. Reading any chart is always free.'],
     'default':['This is part of premium','Unlock the full instrument.']
@@ -11245,7 +11246,7 @@ function SB_premiumGate(what,part){
                   :"The rest of this reading is in The Sun's Book. Buy the book once and keep it forever, or open every book with a subscription.";
   }else{
     var l=L[what]||L['default'];
-    head=lg==='ka'?T(l[0]):l[0];body=lg==='ka'?T(l[1]):l[1];
+    head=lg==='ka'?T(l[0]):l[0];body=l[1]?(lg==='ka'?T(l[1]):l[1]):'';
   }
   var bt=(what==='book'&&part)?SB_bookTitle(part,lg):null;
   var bookName=bt||(P.books.length===1?P.books[0].title[lg]:t.each);
@@ -11257,7 +11258,7 @@ function SB_premiumGate(what,part){
   ov.innerHTML='<div class="sbGateWin sbGateWide" role="dialog" aria-modal="true">'
     +'<button class="sbGateX" type="button" onclick="SB_closeGate()" aria-label="'+t.close+'">&times;</button>'
     +'<h3 class="sbGateT">'+head+'</h3>'
-    +'<p class="sbGateB">'+body+'</p>'
+    +(body?'<p class="sbGateB">'+body+'</p>':'')
     +'<div class="sbGateCards">'
       +'<div class="sbGateCard"><p class="sbGateCk">'+t.cBook+'</p><p class="sbGateCn">'+bookName+'</p>'
         +'<p class="sbGateCp">'+SB_money(P.book)+'</p><p class="sbGateCs">'+t.cBookNote+'</p>'
