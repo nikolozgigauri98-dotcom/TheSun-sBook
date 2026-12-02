@@ -391,6 +391,8 @@ body.sb-light .sbRestored button{color:#8a6f26;border-color:#a8935f}
 .sbGateNote{font-size:11px;color:var(--gold-dim);font-style:italic;margin-top:16px;line-height:1.6}
 body.sb-light .sbGateWin{background:linear-gradient(180deg,rgba(255,252,244,.99),rgba(248,244,232,.99))}
 /* --- paywall window v2 + registration offer --- */
+body.sb-pricepage>*:not(#sbTerms):not(script):not(style){display:none!important}
+body.sb-pricepage #sbTerms{background:#080810}body.sb-pricepage.sb-light #sbTerms{background:#f0eada}
 .sbGateWide{max-width:660px}
 .sbGateX{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:rgba(201,168,76,.12);border:1.5px solid var(--gold);color:var(--gold);font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2}
 .sbGateX:hover{background:rgba(201,168,76,.28)}
@@ -1315,7 +1317,7 @@ body.sb-light .sbLockTxt{color:#4a4a58}
 })();
 </script>
 <div class="app">
-<div id="sbCorner"><button id="langBtn" onclick="toggleLang()">ქართული</button><button id="sbAvCorner" onclick="SB_openAvatars()" title="Avatars" aria-label="Avatars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg></button><button id="sbMuteBtn" onclick="SB_toggleMute()" title="Sound" aria-label="Sound">🔊</button><button id="sbGearBtn" onclick="SB_openSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg></button><button id="sbAcctCorner" onclick="SB_openAccount()" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg></button><button id="sbPriceBtn" onclick="SB_openLegal('pricing')">Prices</button><button id="sbTermsBtn" onclick="SB_openTerms()">Terms</button></div>
+<div id="sbCorner"><button id="langBtn" onclick="toggleLang()">ქართული</button><button id="sbAvCorner" onclick="SB_openAvatars()" title="Avatars" aria-label="Avatars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg></button><button id="sbMuteBtn" onclick="SB_toggleMute()" title="Sound" aria-label="Sound">🔊</button><button id="sbGearBtn" onclick="SB_openSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg></button><button id="sbAcctCorner" onclick="SB_openAccount()" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg></button><button id="sbPriceBtn" onclick="location.href=SB_PRICE_URL">Prices</button><button id="sbTermsBtn" onclick="SB_openTerms()">Terms</button></div>
 <div class="form-card" id="formCard" style="display:none">
   <button type="button" id="sbCastBack" onclick="SB_castBack()" title="Back to my chart">&#8592; Back</button>
   <p class="form-title">Cast Your Chart</p>
@@ -10685,7 +10687,7 @@ function SB_buildDeskBar(){
   var sv0=SB_dockSVGs(),sv={};for(var _k in sv0){if(sv0.hasOwnProperty(_k))sv[_k]=sv0[_k].replace(/sbg([A-Za-z]+)/g,'sbg$1Rail');}
   var gear='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg>';
   var acct='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg>';
-  var price='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="16" height="11" rx="2"/><path d="M2 9h16"/><circle cx="17" cy="16" r="5.6" fill="#0d0d1a"/><path stroke-width="1.3" d="M15.4 12.7v6M15.4 14.2h1.3a1.5 1.5 0 0 1 0 3h-1.3M14.2 18.9h5"/></svg>';
+  var price='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2"/><path d="M2.5 10h19M6 15h4"/></svg>';
   var terms='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6M9.5 8h1.5"/></svg>';
   var avatar='<svg viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg>';
   /* title= so the label is still readable once the rail is collapsed */
@@ -10720,7 +10722,7 @@ function SB_buildDeskBar(){
   SB_$('sbDbBook').onclick=function(){SB_goReader();};
   SB_$('sbDbAv').onclick=function(){SB_openAvatars();};
   SB_$('sbDbAcct').onclick=function(){SB_openAccount();};
-  SB_$('sbDbPrice').onclick=function(){SB_openLegal('pricing');};
+  SB_$('sbDbPrice').onclick=function(){location.href=SB_PRICE_URL;};
   SB_$('sbDbTerms').onclick=function(){SB_openTerms();};
 }
 /* ---------- the split shell (rebuilt every render) ---------- */
@@ -11269,7 +11271,7 @@ function SB_premiumGate(what,part){
         +'<p class="sbGateCs">'+t.cSubNote+'</p><ul class="sbGateCl">'+feats+'</ul>'
         +'<button class="sbTxtBuy sbGateBuy" type="button" disabled>'+t.soon+'</button></div>'
     +'</div>'
-    +'<p class="sbGateNote"><a href="#" onclick="SB_closeGate();SB_openLegal(\'pricing\');return false">'+t.details+'</a></p>'
+    +'<p class="sbGateNote"><a href="'+SB_PRICE_URL+'">'+t.details+'</a></p>'
     +'<button class="sbGateCloseBig" type="button" onclick="SB_closeGate()">'+t.close+'</button>'
     +'</div>';
   ov.classList.add('on');document.body.classList.add('sbTxtOpen');
@@ -11625,6 +11627,20 @@ SB_LEGAL.pricing={
 };
 var SB_LEGAL_UI={en:{head:'Legal',close:'Close'},ka:{head:'სამართლებრივი ინფორმაცია',close:'დახურვა'}};
 var SB_legalCur='terms';
+/* ---------- /pricing as its own page ----------
+   One address a bank (or anyone) can be sent. The same overlay is shown, but
+   alone on a solid background, and closing it goes home. Reachable as
+   /pricing (needs the _redirects rule), /?page=pricing or /#pricing. */
+var SB_PRICE_URL='/pricing';
+window.SB_PRICE_PAGE=/\/pricing\/?$/.test(location.pathname)||location.hash==='#pricing'||/[?&]page=pricing/.test(location.search);
+if(window.SB_PRICE_PAGE){
+  SB_LEGAL_UI.en.close='Home';SB_LEGAL_UI.ka.close='მთავარი';
+  document.addEventListener('DOMContentLoaded',function(){
+    document.body.classList.add('sb-pricepage');
+    try{document.title="Services and Prices \u2014 The Sun's Book";}catch(e){}
+    SB_legalCur='pricing';SB_openLegal('pricing');
+  });
+}
 function SB_legalLang(){return(typeof LANG!=='undefined'&&LANG==='ka')?'ka':'en';}
 function SB_legalRender(el){
   var lg=SB_legalLang(),ui=SB_LEGAL_UI[lg],cur=SB_LEGAL[SB_legalCur][lg];
@@ -11645,12 +11661,12 @@ function SB_openLegal(key){
   el.scrollTop=0;
 }
 function SB_openTerms(){SB_openLegal('terms');}
-function SB_closeTerms(){var el=document.getElementById('sbTerms');if(el)el.classList.remove('sbOn');}
+function SB_closeTerms(){if(window.SB_PRICE_PAGE){location.href='/';return;}var el=document.getElementById('sbTerms');if(el)el.classList.remove('sbOn');}
 function SB_legalFooter(){
   var lg=SB_legalLang(),h='';
   for(var i=0;i<SB_LEGAL_ORDER.length;i++){
     var k=SB_LEGAL_ORDER[i];
-    h+=(i?' &middot; ':'')+'<a href="#" onclick="SB_openLegal(\''+k+'\');return false">'+SB_LEGAL[k][lg].nav+'</a>';
+    h+=(i?' &middot; ':'')+(k==='pricing'?'<a href="'+SB_PRICE_URL+'">':'<a href="#" onclick="SB_openLegal(\''+k+'\');return false">')+SB_LEGAL[k][lg].nav+'</a>';
   }
   var ids=['sbLegalLinks','sbLegalOb'];
   for(var j=0;j<ids.length;j++){var box=document.getElementById(ids[j]);if(box)box.innerHTML=h;}
@@ -17089,6 +17105,7 @@ window.SB_restartOnboarding=function(){
 };
 
 function OB_boot(){
+  if(window.SB_PRICE_PAGE)return; /* /pricing is a plain page: no onboarding */
   /* THE FAST PATH. A reader with an account and a chart already on this
      device has nothing left to answer. Mounting the scene, drawing the
      starfield and rendering page 2 only for OB_watchAuth to tear it all
