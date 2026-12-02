@@ -390,6 +390,36 @@ body.sb-light .sbRestored button{color:#8a6f26;border-color:#a8935f}
 .sbGateBuy{width:100%;padding:12px}
 .sbGateNote{font-size:11px;color:var(--gold-dim);font-style:italic;margin-top:16px;line-height:1.6}
 body.sb-light .sbGateWin{background:linear-gradient(180deg,rgba(255,252,244,.99),rgba(248,244,232,.99))}
+/* --- paywall window v2 + registration offer --- */
+.sbGateWide{max-width:660px}
+.sbGateX{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;background:rgba(201,168,76,.12);border:1.5px solid var(--gold);color:var(--gold);font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2}
+.sbGateX:hover{background:rgba(201,168,76,.28)}
+.sbGateWide .sbGateT{padding:0 40px}
+.sbGateCards{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;margin-bottom:6px}
+.sbGateCard{border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:18px 16px;background:rgba(8,8,18,.5);display:flex;flex-direction:column}
+.sbGateCk{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px}
+.sbGateCn{font-family:'Cinzel',serif;font-size:15px;color:var(--gold);margin-bottom:6px;line-height:1.35}
+.sbGateCp{font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.sbGateCp span{font-size:12px;font-weight:400;color:var(--silver)}
+.sbGateCs{font-size:12px;color:var(--silver);margin:6px 0 8px;line-height:1.5}
+.sbGateCl{margin:0 0 14px 18px;font-size:13px;line-height:1.55;color:var(--cream);flex:1}
+.sbGateCard .sbGateBuy{margin-top:auto}
+.sbGateBuy[disabled]{opacity:.45;cursor:not-allowed}
+.sbGateNote a{color:var(--gold);text-decoration:underline}
+.sbGateCloseBig{display:block;width:100%;margin-top:14px;padding:13px;background:transparent;border:1.5px solid var(--gold);border-radius:10px;color:var(--gold);font-family:'Cinzel',serif;font-size:14px;letter-spacing:.14em;cursor:pointer}
+.sbGateCloseBig:hover{background:rgba(201,168,76,.14)}
+.sbGateWin{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+@media(max-width:560px){#sbGateOv,#sbRegOv{padding:12px}.sbGateCards{grid-template-columns:1fr}.sbGateWin{padding:26px 18px 20px}.sbGateX{width:52px;height:52px;font-size:34px}}
+#sbRegOv{position:fixed;inset:0;z-index:10650;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(4,4,12,.84);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#sbRegOv.on{display:flex;animation:sbFade .28s ease}
+.sbRegWin{max-width:460px;padding-top:56px}
+.sbRegQ{font-size:17px;margin-bottom:24px}
+button.sbTxtBuy.sbRegGo{width:100%;padding:20px;font-size:19px;letter-spacing:.14em;background:linear-gradient(180deg,#e8c97a,#c9a84c);color:#1a1405;border:1px solid #e8c97a;font-weight:700;border-radius:10px;box-shadow:0 0 22px rgba(201,168,76,.35)}button.sbTxtBuy.sbRegGo:hover{filter:brightness(1.08)}
+.sbRegNo{display:block;margin:18px auto 0;background:transparent;border:1px solid #b3392f;color:#e0574b;font-size:12px;padding:7px 14px;border-radius:7px;cursor:pointer;font-family:inherit}
+.sbRegNo:hover{background:rgba(179,57,47,.16)}
+body.sb-light .sbGateCard{background:rgba(255,253,247,.9)}
+body.sb-light .sbRegNo{color:#a52a20;border-color:#a52a20}
+
 /* fixed layers sit against the viewport, and viewport-fit=cover put the
    viewport under the status bar. Each one clears the notch itself; the
    scrolling content is handled by .app's own top padding. */
@@ -1285,7 +1315,7 @@ body.sb-light .sbLockTxt{color:#4a4a58}
 })();
 </script>
 <div class="app">
-<div id="sbCorner"><button id="langBtn" onclick="toggleLang()">ქართული</button><button id="sbAvCorner" onclick="SB_openAvatars()" title="Avatars" aria-label="Avatars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg></button><button id="sbMuteBtn" onclick="SB_toggleMute()" title="Sound" aria-label="Sound">🔊</button><button id="sbGearBtn" onclick="SB_openSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg></button><button id="sbAcctCorner" onclick="SB_openAccount()" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg></button><button id="sbTermsBtn" onclick="SB_openTerms()">Terms</button></div>
+<div id="sbCorner"><button id="langBtn" onclick="toggleLang()">ქართული</button><button id="sbAvCorner" onclick="SB_openAvatars()" title="Avatars" aria-label="Avatars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.5" r="3"/><path d="M3 19c0-3 2.5-4.6 5.5-4.6S14 16 14 19"/><circle cx="17" cy="7" r="2.1"/><path d="M14.6 13.4c2.6-.6 4.9.9 4.9 3.4"/></svg></button><button id="sbMuteBtn" onclick="SB_toggleMute()" title="Sound" aria-label="Sound">🔊</button><button id="sbGearBtn" onclick="SB_openSettings()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/><circle cx="12" cy="12" r="7" stroke-dasharray="2.4 3.4"/></svg></button><button id="sbAcctCorner" onclick="SB_openAccount()" title="Account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.7 3.1-6.3 7-6.3s7 2.6 7 6.3"/></svg></button><button id="sbPriceBtn" onclick="SB_openLegal('pricing')">Prices</button><button id="sbTermsBtn" onclick="SB_openTerms()">Terms</button></div>
 <div class="form-card" id="formCard" style="display:none">
   <button type="button" id="sbCastBack" onclick="SB_castBack()" title="Back to my chart">&#8592; Back</button>
   <p class="form-title">Cast Your Chart</p>
@@ -3986,6 +4016,7 @@ ka:{
 "Precise transformation":"ზუსტი ტრანსფორმაცია",
 "Prefer not to say":"მირჩევნია არ მივუთითო",
 "Premium":"პრემიუმი",
+"Prices":"ფასები",
 "Premium keeps ten charts and syncs them across your devices.":"პრემიუმი ინახავს ათ რუკას და ასინქრონებს მათ შენს მოწყობილობებს შორის.",
 "Preparing sign-in, one moment...":"მზადდება შესვლა, ერთი წამით...",
 "Prime":"პიკი",
@@ -8714,7 +8745,7 @@ function SB_closeText(){
   document.body.classList.remove('sbTxtOpen');
 }
 /* placeholder until the store / premium flow exists */
-function SB_openStore(part){SB_closeText();}
+function SB_openStore(part){SB_premiumGate('book',part);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')SB_closeText();});
 
 /* ---- the book text itself ---- */
@@ -10670,6 +10701,7 @@ function SB_buildDeskBar(){
     +'<div class="sbDbSpace"></div>'
     +b('sbDbAv','Avatars',avatar)
     +b('sbDbAcct','Account',acct)
+    +b('sbDbPrice','Prices',terms)
     +b('sbDbTerms','Terms',terms);
   document.body.appendChild(bar);
   /* the rail opens collapsed — the chart is what people came for */
@@ -10687,6 +10719,7 @@ function SB_buildDeskBar(){
   SB_$('sbDbBook').onclick=function(){SB_goReader();};
   SB_$('sbDbAv').onclick=function(){SB_openAvatars();};
   SB_$('sbDbAcct').onclick=function(){SB_openAccount();};
+  SB_$('sbDbPrice').onclick=function(){SB_openLegal('pricing');};
   SB_$('sbDbTerms').onclick=function(){SB_openTerms();};
 }
 /* ---------- the split shell (rebuilt every render) ---------- */
@@ -11113,42 +11146,176 @@ function SB_hasBook(part){
   return part==2?!!SB_BOOKS.part2:part==3?!!SB_BOOKS.part3:false;
 }
 
-/* ---------- the gate ----------
-   Shown when a free visitor reaches for something premium. It never blocks
-   in place with a dead end; it explains and offers the way through. */
-function SB_premiumGate(what){
-  var lines={
-    'divisional-sky':['The divisional skies are part of premium',
-      'Walk through the D-9, D-10 and the other divisional charts in three dimensions. The D-1 sky, and every reading, stay free.'],
-    'planet-eval':['The complete planetary evaluation is part of premium',
-      'Prominence across six charts - how loud each body is in the life, not merely how well dignified. The single-planet evaluation stays free on every planet page.'],
-    'house-eval':['The complete evaluation is part of premium',
-      'Every house weighed again in the Saptamsha, the Navamsa, the Dashamsha, the Dwadashamsha and the Shodashamsha, then ranked from the strongest ground to the hardest. The single-house evaluation stays free on every house page.'],
-    'avatars':['Ten saved charts come with premium',
-      'Keep up to ten charts and carry them across your devices. Reading any chart is always free.'],
+/* ---------- prices: ONE source ----------
+   The Services & Prices page and the paywall window both read this object
+   and nothing else, so a price or a feature can never differ between them.
+   Amounts are in GEL. Add each new book to `books` when it is released. */
+var SB_PRICING={
+  book:28, monthly:8, yearly:79.10,
+  books:[{part:1,title:{en:"The Sun's Book Part 1",ka:'მზის წიგნი ნაწილი 1'}}],
+  features:{
+    en:['Full planetary and house assessment','3D divisional worlds','10 slots for saving the charts of other people'],
+    ka:['პლანეტებისა და სახლების სრული შეფასება','3D დივიზიური სამყაროები','10 სლოტი სხვა ადამიანების რუკების შესანახად']
+  }
+};
+var SB_PTXT={
+ en:{
+  pageTitle:'Services and Prices',
+  intro:"The Sun's Book offers digital products only. Access is provided online immediately after a successful payment. All prices are in Georgian lari (GEL).",
+  hBooks:'Books', booksP:'Each book is sold separately, and you keep access to it permanently.',
+  hSub:'Subscription', subP:'A subscription gives you access to all released books for as long as your subscription is active, together with the premium features of the website:',
+  hPlans:'Plans:', monthly:'Monthly', yearly:'Yearly', perMonth:'per month', perYear:'per year',
+  renew:'Subscriptions renew automatically at the end of each period. You can cancel at any time and keep your access until the end of the period you have already paid for. After your subscription ends, access to the books and premium features is paused. Your saved charts remain visible in your account but are locked, and everything is restored immediately when you renew your subscription.',
+  hPay:'Payment', pay:'Payments from Georgia are processed by Bank of Georgia. We do not store your card details.',
+  hRef:'Refunds and cancellation', refA:'Please see our ', refL:'Refund and Cancellation Policy', refB:'.',
+  hContact:'Contact',
+  cBook:'Single book', cBookNote:'Yours permanently', cSub:'Subscription', cSubNote:'Every released book while active, plus:',
+  soon:'Payment opens soon', details:'Full details: Services and Prices', close:'Close', each:'Each book', unit:'per book'
+ },
+ ka:{
+  pageTitle:'სერვისები და ფასები',
+  intro:'„მზის წიგნი“ (The Sun\'s Book) გთავაზობთ მხოლოდ ციფრულ პროდუქტებს. წვდომა ონლაინ გაიხსნება დაუყოვნებლივ, გადახდის წარმატებით დასრულების შემდეგ. ყველა ფასი მოცემულია ქართულ ლარში (GEL).',
+  hBooks:'წიგნები', booksP:'თითოეული წიგნი იყიდება ცალკე და მასზე წვდომა სამუდამოდ გრჩებათ.',
+  hSub:'გამოწერა', subP:'გამოწერა გაძლევთ წვდომას ყველა გამოსულ წიგნზე მთელი იმ პერიოდის განმავლობაში, სანამ გამოწერა აქტიურია, ასევე ვებგვერდის პრემიუმ ფუნქციებზე:',
+  hPlans:'პაკეტები:', monthly:'ყოველთვიური', yearly:'წლიური', perMonth:'თვეში', perYear:'წელიწადში',
+  renew:'გამოწერები ავტომატურად განახლდება თითოეული პერიოდის ბოლოს. შეგიძლიათ ნებისმიერ დროს გააუქმოთ და შეინარჩუნოთ წვდომა უკვე გადახდილი პერიოდის ბოლომდე. გამოწერის ვადის გასვლის შემდეგ წიგნებსა და პრემიუმ ფუნქციებზე წვდომა დროებით შეჩერდება. თქვენი შენახული რუკები კვლავ გამოჩნდება ანგარიშში, თუმცა დაიბლოკება, ხოლო გამოწერის განახლებისთანავე ყველაფერი დაუყოვნებლივ აღდგება.',
+  hPay:'გადახდა', pay:'საქართველოდან გადახდები მუშავდება საქართველოს ბანკის მეშვეობით. ჩვენ არ ვინახავთ თქვენი ბარათის მონაცემებს.',
+  hRef:'თანხის დაბრუნება და გაუქმება', refA:'გთხოვთ, იხილოთ ჩვენი ', refL:'თანხის დაბრუნებისა და გაუქმების პოლიტიკა', refB:'.',
+  hContact:'კონტაქტი',
+  cBook:'ცალკე წიგნი', cBookNote:'წვდომა სამუდამოდ', cSub:'გამოწერა', cSubNote:'ყველა გამოსული წიგნი, სანამ აქტიურია, და:',
+  soon:'გადახდა მალე ჩაირთვება', details:'სრული ინფორმაცია: სერვისები და ფასები', close:'დახურვა', each:'თითოეული წიგნი', unit:'ერთი წიგნი'
+ }
+};
+function SB_money(n){return (Math.round(n)===n?String(n):n.toFixed(2))+' ₾ (GEL)';}
+function SB_bookTitle(part,lg){
+  for(var i=0;i<SB_PRICING.books.length;i++)if(SB_PRICING.books[i].part===part)return SB_PRICING.books[i].title[lg];
+  return null;
+}
+/* the Services & Prices page body (also the legal-overlay page) */
+function SB_pricingHTML(lg){
+  var t=SB_PTXT[lg],P=SB_PRICING,h='';
+  h+='<p>'+t.intro+'</p><p><strong>'+t.hBooks+'</strong></p><p>'+t.booksP+'</p><ul>';
+  for(var i=0;i<P.books.length;i++)h+='<li>'+P.books[i].title[lg]+': '+SB_money(P.book)+'</li>';
+  h+='</ul><p><strong>'+t.hSub+'</strong></p><p>'+t.subP+'</p><ul>';
+  for(var j=0;j<P.features[lg].length;j++)h+='<li>'+P.features[lg][j]+'</li>';
+  h+='</ul><p>'+t.hPlans+'</p><ul><li>'+t.monthly+': '+SB_money(P.monthly)+' '+t.perMonth+'</li>'
+    +'<li>'+t.yearly+': '+SB_money(P.yearly)+' '+t.perYear+'</li></ul>'
+    +'<p>'+t.renew+'</p>'
+    +'<p><strong>'+t.hPay+'</strong></p><p>'+t.pay+'</p>'
+    +'<p><strong>'+t.hRef+'</strong></p><p>'+t.refA+'<a href="#" onclick="SB_openLegal(\'refund\');return false">'+t.refL+'</a>'+t.refB+'</p>'
+    +'<p><strong>'+t.hContact+'</strong></p><p><a href="mailto:thesunsbook@gmail.com">thesunsbook@gmail.com</a> | <a href="tel:+995514981000">+995 514 981 000</a></p>';
+  return h;
+}
+
+/* ---------- what a person is entitled to ----------
+   One place the whole app asks. A subscription that has run past its date
+   counts as free until the server says otherwise. Books, once bought, are
+   permanent and independent of the subscription. */
+function SB_hasPremium(){
+  if(SB_PLAN!=='premium')return false;
+  if(SB_PLAN_UNTIL&&Date.now()>SB_PLAN_UNTIL)return false;
+  return true;
+}
+function SB_hasBook(part){
+  if(SB_hasPremium())return true;             /* the library is open while subscribed */
+  return part==2?!!SB_BOOKS.part2:part==3?!!SB_BOOKS.part3:false;
+}
+
+/* ---------- the paywall window ----------
+   Shown whenever a free visitor reaches for something paid. `what` names the
+   feature (shown at the top); `part` is the book number when what==='book'.
+   Two cards side by side (stacked on a phone): a single book, and the
+   subscription. Never shown to a subscriber. Payment buttons are inert until
+   checkout is connected. */
+function SB_premiumGate(what,part){
+  if(SB_hasPremium())return;
+  if(what==='book'&&SB_hasBook(part))return;
+  var lg=SB_legalLang(),t=SB_PTXT[lg],P=SB_PRICING;
+  var L={
+    'divisional-sky':['The divisional skies are part of premium','Walk through the D-9, D-10 and the other divisional charts in three dimensions. The D-1 sky, and every reading, stay free.'],
+    'planet-eval':['The complete planetary evaluation is part of premium','Prominence across six charts - how loud each body is in the life, not merely how well dignified. The single-planet evaluation stays free on every planet page.'],
+    'house-eval':['The complete evaluation is part of premium','Every house weighed again in the Saptamsha, the Navamsa, the Dashamsha, the Dwadashamsha and the Shodashamsha, then ranked from the strongest ground to the hardest. The single-house evaluation stays free on every house page.'],
+    'avatars':['Ten saved charts come with premium','Keep up to ten charts and carry them across your devices. Reading any chart is always free.'],
     'default':['This is part of premium','Unlock the full instrument.']
   };
-  var t=lines[what]||lines['default'];
+  var head,body;
+  if(what==='book'){
+    head=lg==='ka'?'სრული ინტერპრეტაციის გახსნა':'Unlock the full reading';
+    body=lg==='ka'?'ამ ინტერპრეტაციის გაგრძელება წიგნშია. შეიძინეთ წიგნი ერთხელ და სამუდამოდ შეინარჩუნეთ წვდომა, ან გახსენით ყველა წიგნი გამოწერით.'
+                  :"The rest of this reading is in The Sun's Book. Buy the book once and keep it forever, or open every book with a subscription.";
+  }else{
+    var l=L[what]||L['default'];
+    head=lg==='ka'?T(l[0]):l[0];body=lg==='ka'?T(l[1]):l[1];
+  }
+  var bt=(what==='book'&&part)?SB_bookTitle(part,lg):null;
+  var bookName=bt||(P.books.length===1?P.books[0].title[lg]:t.each);
+  var feats='';for(var i=0;i<P.features[lg].length;i++)feats+='<li>'+P.features[lg][i]+'</li>';
   var ov=document.getElementById('sbGateOv');
   if(!ov){ov=document.createElement('div');ov.id='sbGateOv';
     ov.onclick=function(e){if(e.target===ov)SB_closeGate();};
     document.body.appendChild(ov);}
-  ov.innerHTML='<div class="sbGateWin" role="dialog" aria-modal="true">'
-    +'<button class="sbTxtX" onclick="SB_closeGate()" aria-label="Close">&times;</button>'
-    +'<p class="sbGateK">Premium</p>'
-    +'<h3 class="sbGateT">'+t[0]+'</h3>'
-    +'<p class="sbGateB">'+t[1]+'</p>'
-    +'<div class="sbGatePrice"><span class="sbGateAmt">$7.99</span><span class="sbGatePer">/ month</span>'
-    +'<span class="sbGateOr">or</span><span class="sbGateAmt">$80</span><span class="sbGatePer">/ year</span></div>'
-    +'<button class="sbTxtBuy sbGateBuy" onclick="SB_openCheckout()">Go premium</button>'
-    +'<p class="sbGateNote">One subscription opens the library, the divisional skies, ten saved charts and the complete house evaluation.</p>'
+  ov.innerHTML='<div class="sbGateWin sbGateWide" role="dialog" aria-modal="true">'
+    +'<button class="sbGateX" type="button" onclick="SB_closeGate()" aria-label="'+t.close+'">&times;</button>'
+    +'<h3 class="sbGateT">'+head+'</h3>'
+    +'<p class="sbGateB">'+body+'</p>'
+    +'<div class="sbGateCards">'
+      +'<div class="sbGateCard"><p class="sbGateCk">'+t.cBook+'</p><p class="sbGateCn">'+bookName+'</p>'
+        +'<p class="sbGateCp">'+SB_money(P.book)+'</p><p class="sbGateCs">'+t.cBookNote+'</p>'
+        +'<button class="sbTxtBuy sbGateBuy" type="button" disabled>'+t.soon+'</button></div>'
+      +'<div class="sbGateCard"><p class="sbGateCk">'+t.cSub+'</p>'
+        +'<p class="sbGateCp">'+SB_money(P.monthly)+' <span>/ '+t.perMonth+'</span></p>'
+        +'<p class="sbGateCp">'+SB_money(P.yearly)+' <span>/ '+t.perYear+'</span></p>'
+        +'<p class="sbGateCs">'+t.cSubNote+'</p><ul class="sbGateCl">'+feats+'</ul>'
+        +'<button class="sbTxtBuy sbGateBuy" type="button" disabled>'+t.soon+'</button></div>'
+    +'</div>'
+    +'<p class="sbGateNote"><a href="#" onclick="SB_closeGate();SB_openLegal(\'pricing\');return false">'+t.details+'</a></p>'
+    +'<button class="sbGateCloseBig" type="button" onclick="SB_closeGate()">'+t.close+'</button>'
     +'</div>';
   ov.classList.add('on');document.body.classList.add('sbTxtOpen');
-  if(LANG==='ka'&&window.translatePage)translatePage();
 }
-function SB_closeGate(){var ov=document.getElementById('sbGateOv');if(ov)ov.classList.remove('on');document.body.classList.remove('sbTxtOpen');}
-/* payment arrives later (PayPro); for now the gate simply explains */
+function SB_closeGate(){
+  var ov=document.getElementById('sbGateOv');if(ov)ov.classList.remove('on');
+  var tx=document.getElementById('sbTxtOv');
+  if(!(tx&&tx.classList.contains('on')))document.body.classList.remove('sbTxtOpen');
+}
+/* payment arrives later; the buttons are inert until then */
 function SB_openCheckout(){SB_closeGate();}
+
+/* ---------- registration offer (once per session) ----------
+   Shown after a signed-out visitor leaves the first walkthrough. Never
+   alongside the paywall window. Declining leaves the chart working as usual. */
+var SB_REG_SHOWN=false;
+var SB_RTXT={
+ en:{q:"Want to save your chart, so you don't have to re-enter your data every time you visit? Sign up with Google or an email link.",
+     go:'Sign up',no:"I don't want to save my chart",pa:'Your data is handled as described in our ',pb:'Privacy Policy',pc:'.',close:'Close'},
+ ka:{q:'გსურს რუკის შენახვა, რომ ყოველ შემოსვლაზე თავიდან არ შეიყვანო მონაცემები? გაიარე რეგისტრაცია გუგლით ან ემეილ ლინკით.',
+     go:'რეგისტრაცია',no:'არ მსურს რუკის შენახვა',pa:'თქვენი მონაცემები მუშავდება ჩვენი ',pb:'კონფიდენციალურობის პოლიტიკის',pc:' შესაბამისად.',close:'დახურვა'}
+};
+function SB_regPrompt(){
+  if(SB_REG_SHOWN||SB_user)return;
+  try{if(sessionStorage.getItem('sb_reg_shown')==='1')return;}catch(e){}
+  var g=document.getElementById('sbGateOv');if(g&&g.classList.contains('on'))return;
+  SB_REG_SHOWN=true;
+  try{sessionStorage.setItem('sb_reg_shown','1');}catch(e){}
+  var t=SB_RTXT[SB_legalLang()];
+  var ov=document.getElementById('sbRegOv');
+  if(!ov){ov=document.createElement('div');ov.id='sbRegOv';
+    ov.onclick=function(e){if(e.target===ov)SB_regClose();};
+    document.body.appendChild(ov);}
+  ov.innerHTML='<div class="sbGateWin sbRegWin" role="dialog" aria-modal="true">'
+    +'<button class="sbGateX" type="button" onclick="SB_regClose()" aria-label="'+t.close+'">&times;</button>'
+    +'<p class="sbGateB sbRegQ">'+t.q+'</p>'
+    +'<button class="sbTxtBuy sbRegGo" type="button" onclick="SB_regGo()">'+t.go+'</button>'
+    +'<button class="sbRegNo" type="button" onclick="SB_regClose()">'+t.no+'</button>'
+    +'<p class="sbGateNote">'+t.pa+'<a href="#" onclick="SB_openLegal(\'privacy\');return false">'+t.pb+'</a>'+t.pc+'</p>'
+    +'</div>';
+  ov.classList.add('on');document.body.classList.add('sbTxtOpen');
+}
+function SB_regClose(){
+  var ov=document.getElementById('sbRegOv');if(ov)ov.classList.remove('on');
+  document.body.classList.remove('sbTxtOpen');
+}
+function SB_regGo(){SB_regClose();SB_openAccount();}
 
 
 
@@ -11448,8 +11615,13 @@ function SB_closeSettings(){var el=document.getElementById('sbSettings');if(el)e
    One overlay, five pages, each in English and Georgian. The text is plain
    data below; nothing here touches the chart engine. #sbTerms is reused so
    the existing overlay and light-theme rules apply. */
-var SB_LEGAL_ORDER=['terms','privacy','refund','disclaimer','about'];
+var SB_LEGAL_ORDER=['pricing','terms','privacy','refund','disclaimer','about'];
 var SB_LEGAL={"terms":{"en":{"nav":"Terms","title":"Terms of Service","html":"<p><em>Last updated: November 1, 2026<\/em><\/p><p>These Terms govern your use of thesunsbook.com and the related web application (the “Service”), operated by Nikoloz Gigauri, an individual entrepreneur registered in Georgia (address: Gudarekhi Lane, N25a, Georgia) (“we”, “us”). By creating an account or using the Service, you agree to these Terms.<\/p><p><strong>1. The Service.<\/strong> The Sun's Book is an educational platform for Vedic astrology (Jyotisha). It includes an interactive birth-chart application and the book series <em>The Sun's Book<\/em>, available in Georgian and English. Parts of the Service are free; other parts require payment.<\/p><p><strong>2. Accounts.<\/strong> You need an account to save charts or access paid content. You must provide a valid email address and keep your sign-in details secure. You are responsible for activity under your account. You must be at least 18 years old to use the Service.<\/p><p><strong>3. Paid access and prices.<\/strong> Prices are shown on the site before you pay. Payments are processed by our payment partner, Bank of Georgia. Card details are entered on the bank's secure payment page; we do not receive or store your full card number. Paid access is delivered digitally and becomes available immediately after successful payment.<\/p><p><strong>4. Subscriptions.<\/strong> If a plan renews automatically, the renewal period and price are shown at checkout. You can cancel at any time (see the Refund and Cancellation Policy). Cancelling stops future charges; access continues until the end of the paid period.<\/p><p><strong>5. Licence and intellectual property.<\/strong> The books, texts, translations, software, charts and design of the Service belong to us and are protected by copyright. We grant you a personal, non-exclusive, non-transferable licence to read and use them for your own study. You may not copy, resell, republish, scrape or redistribute the content, or share your paid access with others, without our written permission.<\/p><p><strong>6. Acceptable use.<\/strong> You agree not to misuse the Service: no attempts to break its security, to access other users' data, to overload it, or to bypass paid access.<\/p><p><strong>7. Availability and changes.<\/strong> We work to keep the Service running, but we do not guarantee it will always be uninterrupted or error-free. We may change features, content or prices; price changes do not affect a period you have already paid for.<\/p><p><strong>8. No professional advice.<\/strong> See the Content Disclaimer. The Service is for education and reflection only.<\/p><p><strong>9. Liability.<\/strong> To the extent permitted by law, we are not liable for indirect or consequential losses arising from use of the Service, and our total liability for any claim is limited to the amount you paid us in the 12 months before the claim. Nothing in these Terms limits rights you have under mandatory consumer law.<\/p><p><strong>10. Termination.<\/strong> You may stop using the Service and delete your account at any time. We may suspend or close accounts that violate these Terms.<\/p><p><strong>11. Governing law.<\/strong> These Terms are governed by the laws of Georgia.<\/p><p><strong>12. Contact.<\/strong> Questions about these Terms: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>.<\/p>"},"ka":{"nav":"პირობები","title":"მომსახურების პირობები","html":"<p><em>ბოლოს განახლდა: 2026 წლის 1 ნოემბერი<\/em><\/p><p>წინამდებარე პირობები არეგულირებს თქვენს მიერ ვებგვერდის thesunsbook.com-ისა და მასთან დაკავშირებული ვებაპლიკაციის (შემდგომში — „სერვისი“) გამოყენებას. სერვისს მართავს ნიკოლოზ გიგაური, საქართველოში რეგისტრირებული ინდივიდუალური მეწარმე (მისამართი: გუდარეხის შეს. N25ა, საქართველო) (შემდგომში — „ჩვენ“, „ჩვენი“). ანგარიშის შექმნით ან სერვისით სარგებლობით თქვენ ეთანხმებით წინამდებარე პირობებს.<\/p><p><strong>1. სერვისი.<\/strong> The Sun's Book წარმოადგენს საგანმანათლებლო პლატფორმას ვედური ასტროლოგიის (ჯიოტიშა) შესახებ. პლატფორმა მოიცავს დაბადების რუკის ინტერაქტიულ აპლიკაციას და წიგნების სერიას — <em>The Sun's Book<\/em>, რომელიც ხელმისაწვდომია ქართულ და ინგლისურ ენებზე. სერვისის ნაწილი უფასოა, ხოლო სხვა ნაწილებზე წვდომისთვის საჭიროა საფასურის გადახდა.<\/p><p><strong>2. მომხმარებლის ანგარიშები.<\/strong> რუკების შესანახად ან ფასიან მასალებზე წვდომისთვის საჭიროა მომხმარებლის ანგარიშის შექმნა. თქვენ ვალდებული ხართ მიუთითოთ მოქმედი ელექტრონული ფოსტის მისამართი და უზრუნველყოთ თქვენი ანგარიშის ავტორიზაციის მონაცემების უსაფრთხოება. თქვენს ანგარიშზე განხორციელებულ ყველა მოქმედებაზე პასუხისმგებელი ხართ თავად. სერვისით სარგებლობისთვის თქვენი ასაკი უნდა იყოს მინიმუმ 18 წელი.<\/p><p><strong>3. ფასიანი წვდომა და ფასები.<\/strong> ფასები გადახდამდე მითითებულია ვებგვერდზე. გადახდებს ამუშავებს ჩვენი გადახდის პარტნიორი — საქართველოს ბანკი. ბარათის მონაცემები შეჰყავთ ბანკის დაცულ გადახდის გვერდზე; ჩვენ არ ვიღებთ და არ ვინახავთ თქვენი საბანკო ბარათის სრულ ნომერს. ფასიან მასალებზე წვდომა ციფრული ფორმით გაიცემა და ხელმისაწვდომი ხდება გადახდის წარმატებით დასრულებისთანავე.<\/p><p><strong>4. გამოწერები.<\/strong> თუ სააბონენტო გეგმა ითვალისწინებს ავტომატურ განახლებას, განახლების პერიოდი და საფასური მითითებულია გადახდის განხორციელების ეტაპზე. გამოწერის გაუქმება შეგიძლიათ ნებისმიერ დროს (იხ. თანხის დაბრუნებისა და გამოწერის გაუქმების პოლიტიკა). გაუქმების შემთხვევაში მომავალი ჩამოჭრები შეწყდება, თუმცა წვდომა შენარჩუნდება უკვე გადახდილი პერიოდის დასრულებამდე.<\/p><p><strong>5. ლიცენზია და ინტელექტუალური საკუთრება.<\/strong> წიგნები, ტექსტები, თარგმანები, პროგრამული უზრუნველყოფა, რუკები და სერვისის დიზაინი წარმოადგენს ჩვენს საკუთრებას და დაცულია საავტორო უფლებებით. ჩვენ გაძლევთ პირად, არაექსკლუზიურ და არაგადაცემად ლიცენზიას, რათა გამოიყენოთ და წაიკითხოთ აღნიშნული მასალები პირადი სწავლისა და შესწავლის მიზნით. ჩვენი წერილობითი თანხმობის გარეშე დაუშვებელია მასალების კოპირება, ხელახალი გაყიდვა, ხელახალი გამოქვეყნება, ავტომატიზებული გზით მოპოვება (scraping), გავრცელება ან ფასიან მასალებზე წვდომის სხვა პირებისთვის გაზიარება.<\/p><p><strong>6. სერვისით სარგებლობის დასაშვები პირობები.<\/strong> თქვენ თანხმდებით, რომ არ გამოიყენებთ სერვისს არასათანადო ან უკანონო მიზნებისთვის. აკრძალულია სერვისის უსაფრთხოების სისტემების გატეხვის მცდელობა, სხვა მომხმარებლების მონაცემებზე უნებართვო წვდომა, სერვისის გადატვირთვა ან ფასიან მასალებზე წვდომის შეზღუდვების გვერდის ავლა.<\/p><p><strong>7. ხელმისაწვდომობა და ცვლილებები.<\/strong> ჩვენ ვცდილობთ უზრუნველვყოთ სერვისის უწყვეტი ფუნქციონირება, თუმცა არ ვიძლევით გარანტიას, რომ ის ყოველთვის შეუფერხებლად ან შეცდომების გარეშე იმუშავებს. ჩვენ ვიტოვებთ უფლებას შევცვალოთ სერვისის ფუნქციები, შინაარსი ან ფასები. ფასების ცვლილება არ გავრცელდება იმ პერიოდზე, რომლის საფასურიც უკვე გადახდილი გაქვთ.<\/p><p><strong>8. პროფესიული კონსულტაციის ჩანაცვლების დაუშვებლობა.<\/strong> იხილეთ შინაარსზე პასუხისმგებლობის შეზღუდვის განცხადება. სერვისი განკუთვნილია მხოლოდ საგანმანათლებლო მიზნებისა და პირადი გააზრებისთვის.<\/p><p><strong>9. პასუხისმგებლობა.<\/strong> კანონმდებლობით დაშვებულ ფარგლებში, ჩვენ არ ვაგებთ პასუხს სერვისის გამოყენებით გამოწვეულ არაპირდაპირ ან თანმდევ ზიანზე. ნებისმიერი მოთხოვნის საფუძველზე ჩვენი ჯამური პასუხისმგებლობა შემოიფარგლება იმ თანხით, რომელიც თქვენ გადაგვიხადეთ შესაბამისი მოთხოვნის წარდგენამდე ბოლო 12 თვის განმავლობაში. წინამდებარე პირობების არცერთი დებულება არ ზღუდავს იმ უფლებებს, რომლებიც თქვენ მინიჭებული გაქვთ მომხმარებელთა დაცვის იმპერატიული ნორმებით.<\/p><p><strong>10. ხელშეკრულების შეწყვეტა.<\/strong> თქვენ შეგიძლიათ ნებისმიერ დროს შეწყვიტოთ სერვისით სარგებლობა და წაშალოთ თქვენი ანგარიში. ჩვენ უფლებას ვიტოვებთ შევაჩეროთ ან გავაუქმოთ ის ანგარიშები, რომელთა მეშვეობითაც ირღვევა წინამდებარე პირობები.<\/p><p><strong>11. მოქმედი სამართალი.<\/strong> წინამდებარე პირობებზე ვრცელდება საქართველოს კანონმდებლობა.<\/p><p><strong>12. საკონტაქტო ინფორმაცია.<\/strong> წინამდებარე პირობებთან დაკავშირებული კითხვების შემთხვევაში მოგვწერეთ: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>.<\/p>"}},"privacy":{"en":{"nav":"Privacy","title":"Privacy Policy","html":"<p><em>Last updated: November 1, 2026<\/em><\/p><p>This policy explains what personal data thesunsbook.com collects, why, and what rights you have. The data controller is Nikoloz Gigauri, individual entrepreneur, Georgia (contact: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>).<\/p><p><strong>1. Data we collect.<\/strong><\/p><ul><li>Account data: your email address and sign-in details. You can sign in with Google or with an email link; sign-in is handled by Google Firebase Authentication.<\/li><li>Birth-chart data you enter: date, time and place of birth, and any names or labels you give a chart. When you are signed in, it is stored in your account (Google Firebase Firestore), and a copy is kept on your device so the app works offline.<\/li><li>Purchase data: which plan or product you bought, the date, and a payment status. We do not receive or store your full card number; card details are entered on the payment provider's page.<\/li><li>Technical data: basic device and browser information needed to run and secure the Service. We do not use analytics or advertising trackers. Fonts are loaded from Google Fonts, so your browser contacts Google's servers when a page loads.<\/li><\/ul><p><strong>2. Why we use it.<\/strong> To create and run your account, calculate and display your charts, deliver paid content, handle payments and refunds, keep the Service secure, answer your messages, and meet legal and accounting obligations. We do not sell your personal data.<\/p><p><strong>3. Who processes it.<\/strong> We use service providers who process data on our behalf: Google Firebase (authentication and database), Cloudflare (hosting and delivery), Google Fonts, and our payment partner, Bank of Georgia. Each handles data under its own privacy terms. Data may be processed outside your country.<\/p><p><strong>4. Storage on your device.<\/strong> The app may store settings, language and cached content in your browser (local storage and a service worker) so that it loads faster and works offline. You can clear this in your browser settings.<\/p><p><strong>5. Retention.<\/strong> We keep account and chart data while your account is active. If you delete your account in the app, your account and saved charts are deleted. We keep only records we are legally required to keep for tax and accounting.<\/p><p><strong>6. Your rights.<\/strong> You can ask us to access, correct, export or delete your personal data, and to stop certain processing. Write to <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>. If you are in the EU or UK, you also have the right to complain to your local data protection authority.<\/p><p><strong>7. Children.<\/strong> The Service is not intended for anyone under 18. If you believe a child has given us data, contact us and we will delete it.<\/p><p><strong>8. Security.<\/strong> We use reasonable technical measures, including encrypted connections (HTTPS) and access rules on our database. No online service is perfectly secure.<\/p><p><strong>9. Changes.<\/strong> We may update this policy and will change the date above. Significant changes will be announced on the site.<\/p>"},"ka":{"nav":"კონფიდენციალურობა","title":"კონფიდენციალურობის პოლიტიკა","html":"<p><em>ბოლოს განახლდა: 2026 წლის 1 ნოემბერი<\/em><\/p><p>წინამდებარე პოლიტიკა განმარტავს, თუ რა სახის პერსონალურ მონაცემებს აგროვებს thesunsbook.com, რა მიზნით ხდება მათი დამუშავება და რა უფლებები გაქვთ თქვენ. პერსონალურ მონაცემთა დამუშავებისთვის პასუხისმგებელი პირია ნიკოლოზ გიგაური, ინდივიდუალური მეწარმე, საქართველო (საკონტაქტო ინფორმაცია: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>).<\/p><p><strong>1. ჩვენ მიერ შეგროვებული მონაცემები.<\/strong><\/p><ul><li><strong>ანგარიშის მონაცემები:<\/strong> თქვენი ელექტრონული ფოსტის მისამართი და სისტემაში შესვლის მონაცემები. სისტემაში შესვლა შესაძლებელია Google-ით ან ელფოსტით მიღებული ბმულით; შესვლას ამუშავებს Google Firebase Authentication.<\/li><li><strong>თქვენ მიერ შეყვანილი დაბადების რუკის მონაცემები:<\/strong> დაბადების თარიღი, დრო და ადგილი, ასევე ნებისმიერი სახელი ან იარლიყი, რომელსაც კონკრეტულ რუკას ანიჭებთ. სისტემაში შესული მომხმარებლის შემთხვევაში ეს მონაცემები ინახება თქვენს ანგარიშში (Google Firebase Firestore), ხოლო ასლი რჩება თქვენს მოწყობილობაზე, რათა აპლიკაციამ ოფლაინ რეჟიმშიც იმუშაოს.<\/li><li><strong>შესყიდვის მონაცემები:<\/strong> ინფორმაცია იმის შესახებ, თუ რომელი სააბონენტო გეგმა ან პროდუქტი შეიძინეთ, შესყიდვის თარიღი და გადახდის სტატუსი. ჩვენ არ ვიღებთ და არ ვინახავთ თქვენი საბანკო ბარათის სრულ ნომერს; ბარათის მონაცემები შეჰყავთ უშუალოდ გადახდის პროვაიდერის გვერდზე.<\/li><li><strong>ტექნიკური მონაცემები:<\/strong> მოწყობილობისა და ბრაუზერის შესახებ საბაზისო ინფორმაცია, რომელიც აუცილებელია სერვისის ფუნქციონირებისა და უსაფრთხოების უზრუნველსაყოფად. ჩვენ არ ვიყენებთ ანალიტიკის ან სარეკლამო თრექერებს. შრიფტები იტვირთება Google Fonts-იდან, ამიტომ გვერდის ჩატვირთვისას თქვენი ბრაუზერი უკავშირდება Google-ის სერვერებს.<\/li><\/ul><p><strong>2. მონაცემების გამოყენების მიზნები.<\/strong> ჩვენ ვიყენებთ მონაცემებს თქვენი ანგარიშის შესაქმნელად და სამართავად, თქვენი დაბადების რუკების გამოსათვლელად და საჩვენებლად, ფასიანი მასალების მოსაწოდებლად, გადახდებისა და თანხის დაბრუნების პროცესების სამართავად, სერვისის უსაფრთხოების უზრუნველსაყოფად, თქვენს შეტყობინებებზე საპასუხოდ და კანონმდებლობითა და ბუღალტრული აღრიცხვის წესებით გათვალისწინებული ვალდებულებების შესასრულებლად. ჩვენ არ ვყიდით თქვენს პერსონალურ მონაცემებს.<\/p><p><strong>3. მონაცემთა დამუშავებაში მონაწილე პირები.<\/strong> ჩვენ ვიყენებთ მომსახურების მომწოდებლებს, რომლებიც ჩვენს დავალებით ამუშავებენ მონაცემებს: Google Firebase (ავთენტიფიკაცია და მონაცემთა ბაზა), Cloudflare (ჰოსტინგი და მონაცემთა მიწოდება), Google Fonts და ჩვენი გადახდის პარტნიორი — საქართველოს ბანკი. თითოეული მათგანი მონაცემებს ამუშავებს საკუთარი კონფიდენციალურობის პოლიტიკის შესაბამისად. მონაცემები შესაძლოა დამუშავდეს თქვენი საცხოვრებელი ქვეყნის ფარგლებს გარეთაც.<\/p><p><strong>4. მონაცემთა შენახვა თქვენს მოწყობილობაზე.<\/strong> აპლიკაციამ შესაძლოა თქვენს ბრაუზერში შეინახოს პარამეტრები, ენა და ქეშირებული მასალები (local storage და service worker), რათა ვებგვერდი უფრო სწრაფად ჩაიტვირთოს და ოფლაინ რეჟიმშიც იმუშაოს. ამ მონაცემების წაშლა შეგიძლიათ თქვენი ბრაუზერის პარამეტრებიდან.<\/p><p><strong>5. მონაცემთა შენახვის ვადა.<\/strong> ჩვენ ვინახავთ ანგარიშისა და დაბადების რუკების მონაცემებს მანამ, სანამ თქვენი ანგარიში აქტიურია. თუ აპლიკაციაში წაშლით თქვენს ანგარიშს, თქვენი ანგარიში და შენახული რუკები წაიშლება. ჩვენ ვინახავთ მხოლოდ იმ ჩანაწერებს, რომელთა შენახვაც საგადასახადო და ბუღალტრული აღრიცხვის მიზნებისთვის კანონით გვევალება.<\/p><p><strong>6. თქვენი უფლებები.<\/strong> თქვენ უფლება გაქვთ მოითხოვოთ თქვენს პერსონალურ მონაცემებზე წვდომა, მათი შესწორება, ექსპორტი ან წაშლა, ასევე მოითხოვოთ მონაცემთა დამუშავების გარკვეული სახეების შეწყვეტა. ამისათვის მოგვწერეთ: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>. თუ იმყოფებით ევროკავშირში ან გაერთიანებულ სამეფოში, ასევე გაქვთ უფლება საჩივრით მიმართოთ თქვენს ადგილობრივ პერსონალურ მონაცემთა დაცვის საზედამხედველო ორგანოს.<\/p><p><strong>7. არასრულწლოვნები.<\/strong> სერვისი არ არის განკუთვნილი 18 წლამდე ასაკის პირებისთვის. თუ გაქვთ საფუძველი იფიქროთ, რომ არასრულწლოვანმა მოგვაწოდა საკუთარი მონაცემები, დაგვიკავშირდით და ჩვენ უზრუნველვყოფთ აღნიშნული მონაცემების წაშლას.<\/p><p><strong>8. უსაფრთხოება.<\/strong> ჩვენ ვიყენებთ უსაფრთხოების გონივრულ ტექნიკურ ზომებს, მათ შორის დაშიფრულ კავშირს (HTTPS) და მონაცემთა ბაზაზე წვდომის კონტროლის წესებს. არცერთი ონლაინ სერვისი არ არის სრულად დაცული უსაფრთხოების ყველა შესაძლო რისკისგან.<\/p><p><strong>9. პოლიტიკაში ცვლილებები.<\/strong> ჩვენ ვიტოვებთ უფლებას განვაახლოთ წინამდებარე პოლიტიკა და შესაბამისად შევცვალოთ ზემოთ მითითებული განახლების თარიღი. მნიშვნელოვანი ცვლილებების შესახებ ინფორმაცია გამოქვეყნდება ვებგვერდზე.<\/p>"}},"refund":{"en":{"nav":"Refunds","title":"Refund and Cancellation Policy","html":"<p><em>Last updated: November 1, 2026<\/em><\/p><p>Our products are digital: access is delivered online immediately after payment. Nothing is shipped.<\/p><p><strong>1. Refunds.<\/strong> Because access to paid content is delivered digitally and becomes available immediately after payment, we refund a purchase only if you did not receive access to the product. In all other cases, once access has been provided, the payment is not refundable. If you did not receive access, write to <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a> from the email address you used for the purchase and include your order details. Approved refunds are returned to the original payment method; your bank may need several business days to show it.<\/p><p><strong>2. Cancelling a subscription.<\/strong> You can cancel at any time by emailing us at <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>. Cancelling stops future renewals. You keep access until the end of the period you have already paid for. Cancelling does not by itself refund the current period; refunds follow section 1.<\/p><p><strong>3. Failed or duplicate payments.<\/strong> If you were charged but did not receive access, or were charged twice, contact us at <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>. We will fix it or refund you.<\/p><p><strong>4. Your legal rights.<\/strong> This policy does not limit rights you have under mandatory consumer law in your country.<\/p>"},"ka":{"nav":"თანხის დაბრუნება","title":"თანხის დაბრუნებისა და გამოწერის გაუქმების პოლიტიკა","html":"<p><em>ბოლოს განახლდა: 2026 წლის 1 ნოემბერი<\/em><\/p><p>ჩვენი პროდუქტები ციფრული ხასიათისაა: მათზე წვდომა ონლაინ რეჟიმში, გადახდის წარმატებით დასრულებისთანავე გაიცემა. ფიზიკური პროდუქციის მიწოდება არ ხორციელდება.<\/p><p><strong>1. თანხის დაბრუნება.<\/strong> რადგან ფასიან მასალებზე წვდომა ციფრული ფორმით გაიცემა და ხელმისაწვდომი ხდება გადახდისთანავე, თანხა ბრუნდება მხოლოდ იმ შემთხვევაში, თუ პროდუქტზე წვდომა ვერ მიგიღიათ. ყველა სხვა შემთხვევაში, წვდომის გაცემის შემდეგ, გადახდილი თანხა არ ბრუნდება. თუ წვდომა ვერ მიიღეთ, მოგვწერეთ <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>-ზე იმ ელექტრონული ფოსტიდან, რომელიც შესყიდვისას გამოიყენეთ, და მიუთითეთ თქვენი შეკვეთის მონაცემები. დამტკიცებული თანხის დაბრუნება განხორციელდება თავდაპირველად გამოყენებული გადახდის მეთოდით. თანხის თქვენს ანგარიშზე ასახვას შესაძლოა რამდენიმე სამუშაო დღე დასჭირდეს.<\/p><p><strong>2. გამოწერის გაუქმება.<\/strong> გამოწერის გაუქმება შეგიძლიათ ნებისმიერ დროს, ჩვენთვის <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>-ზე წერილის გამოგზავნით. გაუქმების შემდეგ მომავალი ავტომატური განახლებები და შესაბამისი თანხის ჩამოჭრები შეწყდება. თქვენ შეინარჩუნებთ წვდომას უკვე გადახდილი პერიოდის დასრულებამდე. გამოწერის გაუქმება თავისთავად არ გულისხმობს მიმდინარე პერიოდის საფასურის დაბრუნებას; თანხის დაბრუნება რეგულირდება პირველი პუნქტით.<\/p><p><strong>3. წარუმატებელი ან დუბლირებული გადახდები.<\/strong> თუ თანხა ჩამოგეჭრათ, თუმცა ფასიან მასალებზე წვდომა არ მიგიღიათ, ან თანხა ორჯერ ჩამოგეჭრათ, დაგვიკავშირდით: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a>. ჩვენ გამოვასწორებთ პრობლემას ან დაგიბრუნებთ თანხას.<\/p><p><strong>4. თქვენი კანონიერი უფლებები.<\/strong> წინამდებარე პოლიტიკა არ ზღუდავს იმ უფლებებს, რომლებიც თქვენ მინიჭებული გაქვთ თქვენი ქვეყნის მომხმარებელთა დაცვის იმპერატიული ნორმებით.<\/p>"}},"disclaimer":{"en":{"nav":"Disclaimer","title":"Content Disclaimer","html":"<p>The Sun's Book is an educational and cultural resource about Vedic astrology (Jyotisha). Its books, charts and interpretations present a traditional interpretive system and the author's own research. They are offered for study and personal reflection.<\/p><ul><li>Astrology is not a science-based method of prediction, and we make no claim that any chart reading will come true or produce a particular result.<\/li><li>Nothing on the site is medical, psychological, legal, financial or other professional advice. Do not use it in place of advice from a qualified professional, and do not make important health, money, legal or relationship decisions based on it alone.<\/li><li>Chart results depend on the birth data you enter. Please check your data; we are not responsible for results based on incorrect input.<\/li><li>Historical figures and public examples in the books are used for illustration only.<\/li><\/ul>"},"ka":{"nav":"პასუხისმგებლობის შეზღუდვა","title":"შინაარსზე პასუხისმგებლობის შეზღუდვის განცხადება","html":"<p>The Sun's Book წარმოადგენს საგანმანათლებლო და კულტურულ რესურსს ვედური ასტროლოგიის (ჯიოტიშა) შესახებ. მისი წიგნები, რუკები და ინტერპრეტაციები ეფუძნება ტრადიციულ ინტერპრეტაციულ სისტემას და ავტორის პირად კვლევებს. აღნიშნული მასალები განკუთვნილია შესწავლისა და პირადი გააზრებისთვის.<\/p><ul><li>ასტროლოგია არ წარმოადგენს მეცნიერულ მტკიცებულებებზე დაფუძნებულ პროგნოზირების მეთოდს და ჩვენ არ ვიძლევით გარანტიას, რომ რომელიმე ასტროლოგიური რუკის ინტერპრეტაცია გამართლდება ან კონკრეტულ შედეგს გამოიწვევს.<\/li><li>ვებგვერდზე განთავსებული არცერთი მასალა არ წარმოადგენს სამედიცინო, ფსიქოლოგიურ, იურიდიულ, ფინანსურ ან სხვა სახის პროფესიულ კონსულტაციას. არ გამოიყენოთ აღნიშნული მასალები კვალიფიციური სპეციალისტის რჩევის ნაცვლად და არ მიიღოთ მნიშვნელოვანი გადაწყვეტილებები ჯანმრთელობასთან, ფინანსებთან, სამართლებრივ საკითხებთან ან პირად ურთიერთობებთან დაკავშირებით მხოლოდ ამ მასალებზე დაყრდნობით.<\/li><li>ასტროლოგიური რუკის შედეგები დამოკიდებულია თქვენს მიერ შეყვანილი დაბადების მონაცემების სიზუსტეზე. გთხოვთ, გადაამოწმოთ შეყვანილი ინფორმაცია. ჩვენ არ ვაგებთ პასუხს არასწორი მონაცემების შეყვანით გამოწვეულ შედეგებზე.<\/li><li>წიგნებში მოყვანილი ისტორიული პიროვნებები და საჯარო მაგალითები გამოყენებულია მხოლოდ საილუსტრაციო მიზნებისთვის.<\/li><\/ul>"}},"about":{"en":{"nav":"About & Contact","title":"About Us","html":"<p><strong>About The Sun's Book.<\/strong> The Sun's Book is a Georgian-language guide to Vedic astrology, written over two years by Nikoloz Gigauri. It presents a complete system, from the zodiac, planets and houses to dashas and divisional charts, with its own research into the classical Sanskrit sources and Georgian terms created for concepts that had no equivalent. The website is the living version of the book: an interactive birth-chart application with a 3D view of the sky, so that charts can be read by people who find flat diagrams hard to follow.<\/p><p>The book series is available in Georgian and English.<\/p><p><strong>Who we are.<\/strong> The Sun's Book is run by Nikoloz Gigauri, an individual entrepreneur registered in Georgia. I am the author and a self-taught developer: I wrote the book over two years, and after learning to program from scratch I built the platform that sits beside it myself.<\/p><p><strong>Contact.<\/strong><\/p><ul><li>Email: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a><\/li><li>Business: Nikoloz Gigauri, individual entrepreneur<\/li><li>Address: Gudarekhi Lane, N25a, Georgia<\/li><li>Phone: <a href=\"tel:+995514981000\">+995 514 981 000<\/a><\/li><li>Response time: we reply within 2 business days.<\/li><\/ul>"},"ka":{"nav":"ჩვენ შესახებ","title":"ჩვენ შესახებ","html":"<p><strong>The Sun's Book-ის შესახებ.<\/strong> The Sun's Book წარმოადგენს ქართულენოვან სახელმძღვანელოს ვედური ასტროლოგიის შესახებ, რომლის ავტორია ნიკოლოზ გიგაური. წიგნზე მუშაობა ორი წლის განმავლობაში მიმდინარეობდა. იგი მკითხველს სთავაზობს სრულყოფილ სისტემას, რომელიც მოიცავს ზოდიაქოს, პლანეტებსა და სახლებს, დაშებსა და დივიზურ რუკებს. ნაშრომი ეფუძნება კლასიკური სანსკრიტული წყაროების დამოუკიდებელ კვლევას და მოიცავს ქართულ ასტროლოგიურ ტერმინოლოგიას, რომელიც ავტორმა შექმნა იმ ცნებებისთვის, რომლებსაც ქართულ ენაში შესაბამისი ტერმინები არ გააჩნდათ. ვებგვერდი წიგნის განვითარებადი, ინტერაქტიული ვერსიაა: იგი მოიცავს დაბადების რუკის აპლიკაციას ცის სამგანზომილებიანი (3D) გამოსახულებით, რაც რუკების აღქმასა და შესწავლას ამარტივებს იმ ადამიანებისთვისაც, რომლებსაც ორგანზომილებიანი დიაგრამების აღქმა უჭირთ.<\/p><p>წიგნების სერია ხელმისაწვდომია ქართულ და ინგლისურ ენებზე.<\/p><p><strong>ვინ ვართ ჩვენ.<\/strong> The Sun's Book-ს მართავს ნიკოლოზ გიგაური, საქართველოში რეგისტრირებული ინდივიდუალური მეწარმე. მე ვარ ავტორი და თვითნასწავლი დეველოპერი: წიგნზე ორი წელი ვმუშაობდი, პროგრამირება კი ნულიდან ვისწავლე და მის გვერდით მოქმედი პლატფორმა თავად ავაგე.<\/p><p><strong>საკონტაქტო ინფორმაცია.<\/strong><\/p><ul><li>ელექტრონული ფოსტა: <a href=\"mailto:thesunsbook@gmail.com\">thesunsbook@gmail.com<\/a><\/li><li>ბიზნესის მონაცემები: ნიკოლოზ გიგაური, ინდივიდუალური მეწარმე<\/li><li>მისამართი: გუდარეხის შეს. N25ა, საქართველო<\/li><li>ტელეფონი: <a href=\"tel:+995514981000\">+995 514 981 000<\/a><\/li><li>პასუხის გაცემის ვადა: შეტყობინებებს ვპასუხობთ 2 სამუშაო დღის განმავლობაში.<\/li><\/ul>"}}};
+/* Services & Prices is generated from SB_PRICING (see the paywall section) */
+SB_LEGAL.pricing={
+  en:{nav:'Services & Prices',title:SB_PTXT.en.pageTitle,get html(){return SB_pricingHTML('en');}},
+  ka:{nav:'სერვისები და ფასები',title:SB_PTXT.ka.pageTitle,get html(){return SB_pricingHTML('ka');}}
+};
 var SB_LEGAL_UI={en:{head:'Legal',close:'Close'},ka:{head:'სამართლებრივი ინფორმაცია',close:'დახურვა'}};
 var SB_legalCur='terms';
 function SB_legalLang(){return(typeof LANG!=='undefined'&&LANG==='ka')?'ka':'en';}
@@ -14957,7 +15129,7 @@ function SB3D_wtEnd(toMainPage){
   var nv=document.getElementById('sb3dWtNav');if(nv)nv.style.display='none';
   var sk=document.getElementById('sb3dWtSkip');if(sk)sk.style.display='none';
   document.body.classList.remove('sb3d-wt');
-  if(toMainPage){SB3D_close();return;} /* the closing card lands on the main page UI */
+  if(toMainPage){SB3D_close();try{setTimeout(function(){if(typeof SB_regPrompt==='function')SB_regPrompt();},450);}catch(e){}return;} /* the closing card lands on the main page UI; then the one-time registration offer */
   document.getElementById('sb3dBar').style.display='flex';
   if(s.syncToggles)s.syncToggles();
   if(typeof SB3D_syncLayers==='function')SB3D_syncLayers(); /* cards return after the tour */
