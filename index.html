@@ -11171,7 +11171,7 @@ var SB_PTXT={
   renew:'Subscriptions renew automatically at the end of each period. You can cancel at any time and keep your access until the end of the period you have already paid for. After your subscription ends, access to the books and premium features is paused. Your saved charts remain visible in your account but are locked, and everything is restored immediately when you renew your subscription.',
   hPay:'Payment', pay:'Payments from Georgia are processed by Bank of Georgia. We do not store your card details.',
   hRef:'Refunds and cancellation', refA:'Please see our ', refL:'Refund and Cancellation Policy', refB:'.',
-  hContact:'Contact', bizL:'Business name', bizV:"The Sun's Book", ownL:'Operated by', ownV:'Nikoloz Gigauri, individual entrepreneur', addrL:'Address', addrV:'Gudarekhi Lane, N25a, Georgia', emailL:'Email', phoneL:'Phone',
+  hContact:'Contact',
   cBook:'Single book', cBookNote:'Yours permanently', cSub:'Subscription', cSubNote:'Every released book while active, plus:',
   soon:'Payment opens soon', details:'Full details: Services and Prices', close:'Close', each:'Each book', unit:'per book'
  },
@@ -11184,7 +11184,7 @@ var SB_PTXT={
   renew:'გამოწერები ავტომატურად განახლდება თითოეული პერიოდის ბოლოს. შეგიძლიათ ნებისმიერ დროს გააუქმოთ და შეინარჩუნოთ წვდომა უკვე გადახდილი პერიოდის ბოლომდე. გამოწერის ვადის გასვლის შემდეგ წიგნებსა და პრემიუმ ფუნქციებზე წვდომა დროებით შეჩერდება. თქვენი შენახული რუკები კვლავ გამოჩნდება ანგარიშში, თუმცა დაიბლოკება, ხოლო გამოწერის განახლებისთანავე ყველაფერი დაუყოვნებლივ აღდგება.',
   hPay:'გადახდა', pay:'საქართველოდან გადახდები მუშავდება საქართველოს ბანკის მეშვეობით. ჩვენ არ ვინახავთ თქვენი ბარათის მონაცემებს.',
   hRef:'თანხის დაბრუნება და გაუქმება', refA:'გთხოვთ, იხილოთ ჩვენი ', refL:'თანხის დაბრუნებისა და გაუქმების პოლიტიკა', refB:'.',
-  hContact:'კონტაქტი', bizL:'საქმიანი სახელი', bizV:'მზის წიგნი (The Sun\'s Book)', ownL:'მფლობელი', ownV:'ნიკოლოზ გიგაური, ინდივიდუალური მეწარმე', addrL:'მისამართი', addrV:'გუდარეხის შეს. N25ა, საქართველო', emailL:'ელექტრონული ფოსტა', phoneL:'ტელეფონი',
+  hContact:'კონტაქტი',
   cBook:'ცალკე წიგნი', cBookNote:'წვდომა სამუდამოდ', cSub:'გამოწერა', cSubNote:'ყველა გამოსული წიგნი, სანამ აქტიურია, და:',
   soon:'გადახდა მალე ჩაირთვება', details:'სრული ინფორმაცია: სერვისები და ფასები', close:'დახურვა', each:'თითოეული წიგნი', unit:'ერთი წიგნი'
  }
@@ -11206,7 +11206,7 @@ function SB_pricingHTML(lg){
     +'<p>'+t.renew+'</p>'
     +'<p><strong>'+t.hPay+'</strong></p><p>'+t.pay+'</p>'
     +'<p><strong>'+t.hRef+'</strong></p><p>'+t.refA+'<a href="#" onclick="SB_openLegal(\'refund\');return false">'+t.refL+'</a>'+t.refB+'</p>'
-    +'<p><strong>'+t.hContact+'</strong></p><p>'+t.bizL+': '+t.bizV+'<br>'+t.ownL+': '+t.ownV+'<br>'+t.addrL+': '+t.addrV+'<br>'+t.emailL+': <a href="mailto:thesunsbook@gmail.com">thesunsbook@gmail.com</a><br>'+t.phoneL+': <a href="tel:+995514981000">+995 514 981 000</a></p>';
+    +'<p><strong>'+t.hContact+'</strong></p><p><a href="mailto:thesunsbook@gmail.com">thesunsbook@gmail.com</a> | <a href="tel:+995514981000">+995 514 981 000</a></p>';
   return h;
 }
 
