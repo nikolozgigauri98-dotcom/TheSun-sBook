@@ -390,6 +390,8 @@ body.sb-light .sbRestored button{color:#8a6f26;border-color:#a8935f}
 .sbGateBuy{width:100%;padding:12px}
 .sbGateNote{font-size:11px;color:var(--gold-dim);font-style:italic;margin-top:16px;line-height:1.6}
 body.sb-light .sbGateWin{background:linear-gradient(180deg,rgba(255,252,244,.99),rgba(248,244,232,.99))}
+/* Georgian has no capital letters to speak of: CSS uppercase would turn it into Mtavruli, which common fonts (e.g. Sylfaen) cannot draw and show as squares */
+html.sb-ka *,html.sb-ka *::before,html.sb-ka *::after{text-transform:none!important}
 /* --- paywall window v2 + registration offer --- */
 body.sb-pricepage>*:not(#sbTerms):not(script):not(style){display:none!important}
 body.sb-pricepage #sbTerms{background:#080810}body.sb-pricepage.sb-light #sbTerms{background:#f0eada}
@@ -1189,6 +1191,7 @@ body.sb-light .sbLockTxt{color:#4a4a58}
      read straight from the same localStorage key setLang() writes. */
   var BOOT_LANG='en';
   try{var _bl=localStorage.getItem('sb_lang');if(_bl)BOOT_LANG=_bl;}catch(e){}
+  try{if(BOOT_LANG==='ka'){document.documentElement.lang='ka';document.documentElement.classList.add('sb-ka');}}catch(e){}
   var BOOT_KA={"The Sun":"მზე","The Moon":"მთვარე","Mercury":"მერკური","Venus":"ვენერა","Mars":"მარსი","Jupiter":"იუპიტერი","Saturn":"სატურნი","Rahu":"რაჰუ","Ketu":"კეტუ","Soul":"სული","Self":"მე","Father":"მამა","Authority":"ავტორიტეტი","Confidence":"თვითრწმენა","Health":"ჯანმრთელობა","Status":"სტატუსი","Leadership":"ლიდერობა","Dominance":"დომინირება","Mind":"გონება","Mother":"დედა","Comfort":"კომფორტი","Intuition":"ინტუიცია","Memory":"მეხსიერება","Nurture":"მზრუნველობა","Emotion":"ემოცია","Reflection":"ანარეკლი","Intellect":"ინტელექტი","Communication":"კომუნიკაცია","Wit":"მახვილგონიერება","Analysis":"ანალიზი","Adaptability":"ადაპტურობა","Trade":"ვაჭრობა","Networking":"კავშირების დამყარება","Love":"სიყვარული","Beauty":"სილამაზე","Pleasure":"სიამოვნება","Art":"ხელოვნება","Harmony":"ჰარმონია","Receptivity":"მიმღებლობა","Romance":"რომანტიკა","Energy":"ენერგია","Courage":"სიმამაცე","War":"ომი","Passion":"ვნება","Ambition":"ამბიცია","Discipline":"დისციპლინა","Endurance":"გამძლეობა","Wisdom":"სიბრძნე","Growth":"ზრდა","Faith":"რწმენა","Abundance":"სიუხვე","Optimism":"ოპტიმიზმი","Generosity":"გულუხვობა","Guru":"გურუ","Time":"დრო","Patience":"მოთმინება","Restriction":"შეზღუდვა","Truth":"ჭეშმარიტება","Karma":"კარმა","Labor":"შრომა","Illusion":"ილუზია","Obsession":"ობსესია","Chaos":"ქაოსი","Future":"მომავალი","Foreign":"უცხოური","Desire":"სურვილი","Detachment":"გამიჯვნა","Past Karma":"წარსული კარმა","Liberation":"განთავისუფლება","Mysticism":"მისტიციზმი","Escape":"გაქცევა","Drive":"სწრაფვა","Speech":"მეტყველება","Logic":"ლოგიკა","Fortune":"იღბალი","Teacher":"მასწავლებელი","Grace":"მადლი","Union":"კავშირი","Action":"მოქმედება","Will":"ნება","Lesson":"გაკვეთილი","Structure":"სტრუქტურა","Decoding the simulation":"მიმდინარეობს სიმულაციის დეკოდირება"};
   function BT(x){return (BOOT_LANG==='ka'&&BOOT_KA[x])?BOOT_KA[x]:x;}
   var FB={
@@ -5581,6 +5584,7 @@ function setLang(l){
   if(l!=='en'&&!SB_I18N[l])l='en';
   LANG=l;
   try{localStorage.setItem('sb_lang',l);}catch(e){}
+  try{document.documentElement.lang=l;document.documentElement.classList.toggle('sb-ka',l==='ka');}catch(e){}
   var b=document.getElementById('langBtn');
   if(b)b.textContent=(l==='en'?SB_LANG_NAMES.ka:'English');
   if(typeof SB_legalRefresh==='function')SB_legalRefresh();
@@ -11171,7 +11175,7 @@ var SB_PTXT={
   renew:'Subscriptions renew automatically at the end of each period. You can cancel at any time and keep your access until the end of the period you have already paid for. After your subscription ends, access to the books and premium features is paused. Your saved charts remain visible in your account but are locked, and everything is restored immediately when you renew your subscription.',
   hPay:'Payment', pay:'Payments from Georgia are processed by Bank of Georgia. We do not store your card details.',
   hRef:'Refunds and cancellation', refA:'Please see our ', refL:'Refund and Cancellation Policy', refB:'.',
-  hContact:'Contact',
+  hContact:'Contact', bizL:'Business name', bizV:"The Sun's Book", ownL:'Operated by', ownV:'Nikoloz Gigauri, individual entrepreneur', addrL:'Address', addrV:'Gudarekhi Lane, N25a, Georgia', emailL:'Email', phoneL:'Phone',
   cBook:'Single book', cBookNote:'Yours permanently', cSub:'Subscription', cSubNote:'Every released book while active, plus:',
   soon:'Payment opens soon', details:'Full details: Services and Prices', close:'Close', each:'Each book', unit:'per book'
  },
@@ -11184,7 +11188,7 @@ var SB_PTXT={
   renew:'გამოწერები ავტომატურად განახლდება თითოეული პერიოდის ბოლოს. შეგიძლიათ ნებისმიერ დროს გააუქმოთ და შეინარჩუნოთ წვდომა უკვე გადახდილი პერიოდის ბოლომდე. გამოწერის ვადის გასვლის შემდეგ წიგნებსა და პრემიუმ ფუნქციებზე წვდომა დროებით შეჩერდება. თქვენი შენახული რუკები კვლავ გამოჩნდება ანგარიშში, თუმცა დაიბლოკება, ხოლო გამოწერის განახლებისთანავე ყველაფერი დაუყოვნებლივ აღდგება.',
   hPay:'გადახდა', pay:'საქართველოდან გადახდები მუშავდება საქართველოს ბანკის მეშვეობით. ჩვენ არ ვინახავთ თქვენი ბარათის მონაცემებს.',
   hRef:'თანხის დაბრუნება და გაუქმება', refA:'გთხოვთ, იხილოთ ჩვენი ', refL:'თანხის დაბრუნებისა და გაუქმების პოლიტიკა', refB:'.',
-  hContact:'კონტაქტი',
+  hContact:'კონტაქტი', bizL:'საქმიანი სახელი', bizV:'მზის წიგნი (The Sun\'s Book)', ownL:'მფლობელი', ownV:'ნიკოლოზ გიგაური, ინდივიდუალური მეწარმე', addrL:'მისამართი', addrV:'გუდარეხის შეს. N25ა, საქართველო', emailL:'ელექტრონული ფოსტა', phoneL:'ტელეფონი',
   cBook:'ცალკე წიგნი', cBookNote:'წვდომა სამუდამოდ', cSub:'გამოწერა', cSubNote:'ყველა გამოსული წიგნი, სანამ აქტიურია, და:',
   soon:'გადახდა მალე ჩაირთვება', details:'სრული ინფორმაცია: სერვისები და ფასები', close:'დახურვა', each:'თითოეული წიგნი', unit:'ერთი წიგნი'
  }
@@ -11206,7 +11210,7 @@ function SB_pricingHTML(lg){
     +'<p>'+t.renew+'</p>'
     +'<p><strong>'+t.hPay+'</strong></p><p>'+t.pay+'</p>'
     +'<p><strong>'+t.hRef+'</strong></p><p>'+t.refA+'<a href="#" onclick="SB_openLegal(\'refund\');return false">'+t.refL+'</a>'+t.refB+'</p>'
-    +'<p><strong>'+t.hContact+'</strong></p><p><a href="mailto:thesunsbook@gmail.com">thesunsbook@gmail.com</a> | <a href="tel:+995514981000">+995 514 981 000</a></p>';
+    +'<p><strong>'+t.hContact+'</strong></p><p>'+t.bizL+': '+t.bizV+'<br>'+t.ownL+': '+t.ownV+'<br>'+t.addrL+': '+t.addrV+'<br>'+t.emailL+': <a href="mailto:thesunsbook@gmail.com">thesunsbook@gmail.com</a><br>'+t.phoneL+': <a href="tel:+995514981000">+995 514 981 000</a></p>';
   return h;
 }
 
